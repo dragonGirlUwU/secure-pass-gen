@@ -2,6 +2,7 @@ import argparse
 import secrets
 import string
 import sys
+from dataclasses import dataclass
 
 MIN_PASSWORD_LENGTH = 4
 DEFAULT_PASSWORD_LENGTH = 12
