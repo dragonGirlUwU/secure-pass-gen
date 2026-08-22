@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-pass-gen"
+version = "1.0.0"
+description = "Secure command-line password and passphrase generator"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
+authors = [
+    {name = "dragonGirlUwU", email = "dray.jul@mail.ru"},
+]
+keywords = ["password", "security", "generator", "cli", "passphrase"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.scripts]
+secure-pass-gen = "passgen:main"
+
+[tool.setuptools]
+py-modules = [
+    "passgen",
+    "presets",
+    "entropy",
+    "formatting",
+    "generator_config",
+    "batch_generation",
+    "exporters",
+    "history_store",
+    "themes",
+    "policy",
+    "wordlist",
+    "audit",
+    "config_io",
+    "cli_helpers",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test_passgen.py"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+
+[tool.coverage.report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+    "pragma: no cover",
+]
