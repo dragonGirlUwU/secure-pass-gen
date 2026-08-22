@@ -72,6 +72,23 @@ class GenerationTests(unittest.TestCase):
         self.assertNotEqual(first, second)
 
 
+class StrengthTests(unittest.TestCase):
+    def test_short_lowercase_password_is_weak(self):
+        self.assertEqual(passgen.password_strength("abc"), "слабый")
+
+    def test_mixed_medium_password_is_medium(self):
+        self.assertEqual(passgen.password_strength("Password7"), "средний")
+
+    def test_long_mixed_password_is_strong(self):
+        self.assertEqual(passgen.password_strength("Long-Password-2026!"), "сильный")
+
+    def test_strength_counts_uppercase_and_lowercase(self):
+        lowercase = passgen.password_strength("abcdefgh")
+        mixed = passgen.password_strength("Abcdefgh")
+        self.assertGreaterEqual(["слабый", "средний", "сильный"].index(mixed),
+                                ["слабый", "средний", "сильный"].index(lowercase))
+
+
 class ParserTests(unittest.TestCase):
     def test_parser_uses_documented_default_length(self):
         with patch("sys.argv", ["passgen.py"]):

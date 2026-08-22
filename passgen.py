@@ -44,6 +44,32 @@ def generate_password(length, use_digits=True, use_special=True):
     return ''.join(password_characters)
 
 
+def password_strength(password):
+    """Estimate password strength using length and character diversity."""
+    score = 0
+    categories = 0
+
+    if len(password) >= 8:
+        score += 1
+    if len(password) >= 12:
+        score += 1
+    if any(char.islower() for char in password):
+        categories += 1
+    if any(char.isupper() for char in password):
+        categories += 1
+    if any(char.isdigit() for char in password):
+        categories += 1
+    if any(char in string.punctuation for char in password):
+        categories += 1
+
+    score += categories
+    if score <= 2:
+        return "слабый"
+    if score <= 4:
+        return "средний"
+    return "сильный"
+
+
 def create_parser():
     """Create the command-line parser used by the application."""
     parser = argparse.ArgumentParser(
